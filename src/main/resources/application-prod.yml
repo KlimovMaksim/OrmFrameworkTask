@@ -1,0 +1,18 @@
+spring:
+  config:
+    activate:
+      on-profile: prod
+
+  application:
+    name: OrmFrameworkTask
+
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    username: ${POSTGRESQL_USER}
+    password: ${POSTGRESQL_PASSWORD}
+    url: jdbc:postgresql://${DB_HOST}:${POSTGRESQL_LOCAL_PORT}/${POSTGRESQL_DB}
+
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update

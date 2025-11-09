@@ -1,4 +1,8 @@
 spring:
+  config:
+    activate:
+      on-profile: local
+
   application:
     name: OrmFrameworkTask
 
@@ -8,3 +12,7 @@ spring:
     password: ${POSTGRESQL_PASSWORD}
     url: jdbc:postgresql://localhost:${POSTGRESQL_LOCAL_PORT}/${POSTGRESQL_DB}
 
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update

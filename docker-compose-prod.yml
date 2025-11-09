@@ -1,0 +1,35 @@
+version: "3.9"
+
+services:
+
+  backend:
+    image: orm-framework-task:0.0.1
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+    env_file: ./.env
+    ports:
+      - $APP_LOCAL_PORT:$APP_DOCKER_PORT
+    depends_on:
+      - db
+    environment:
+      - DB_HOST=db
+      - POSTGRESQL_LOCAL_PORT=$POSTGRESQL_DOCKER_PORT
+      - POSTGRESQL_DB=$POSTGRESQL_DB
+      - POSTGRESQL_USER=$POSTGRESQL_USER
+      - POSTGRESQL_PASSWORD=$POSTGRESQL_PASSWORD
+
+  db:
+    image: postgres:16
+    env_file: .env
+    environment:
+      POSTGRES_DB: $POSTGRESQL_DB
+      POSTGRES_USER: $POSTGRESQL_USER
+      POSTGRES_PASSWORD: $POSTGRESQL_PASSWORD
+    ports:
+      - $POSTGRESQL_LOCAL_PORT:$POSTGRESQL_DOCKER_PORT
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+volumes:
+  db-data:
